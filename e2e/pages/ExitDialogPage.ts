@@ -1,14 +1,14 @@
-import type { Locator, Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class ExitDialogPage {
-  readonly page: Page;
+export class ExitDialogPage extends BasePage {
   readonly dialog: Locator;
   readonly saveButton: Locator;
   readonly leaveButton: Locator;
   readonly cancelButton: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
     this.dialog = page.getByTestId('exit-dialog');
     this.saveButton = page.getByTestId('exit-dialog-save');
     this.leaveButton = page.getByTestId('exit-dialog-leave');
@@ -29,5 +29,9 @@ export class ExitDialogPage {
 
   async cancel() {
     await this.cancelButton.click();
+  }
+
+  async expectVisible(): Promise<void> {
+    await expect(this.dialog).toBeVisible();
   }
 }

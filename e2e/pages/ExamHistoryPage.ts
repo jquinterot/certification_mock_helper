@@ -1,9 +1,7 @@
-import type { Locator, Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class ExamHistoryPage {
-  readonly page: Page;
-  readonly backButton: Locator;
-  readonly themeToggle: Locator;
+export class ExamHistoryPage extends BasePage {
   readonly bestScore: Locator;
   readonly averageScore: Locator;
   readonly totalAttempts: Locator;
@@ -12,9 +10,7 @@ export class ExamHistoryPage {
   readonly studyButtons: Locator;
 
   constructor(page: Page) {
-    this.page = page;
-    this.backButton = page.getByTestId('back-button');
-    this.themeToggle = page.getByTestId('theme-toggle');
+    super(page);
     this.bestScore = page.getByTestId('best-score');
     this.averageScore = page.getByTestId('average-score');
     this.totalAttempts = page.getByTestId('total-attempts');
@@ -23,15 +19,15 @@ export class ExamHistoryPage {
     this.studyButtons = page.locator('[data-test-id^="study-button-"]');
   }
 
-  async goBack() {
-    await this.backButton.click();
-  }
-
   async getAttemptCount(): Promise<number> {
     return this.attemptItems.count();
   }
 
   async deleteAttempt(attemptId: string) {
     await this.page.getByTestId(`delete-attempt-${attemptId}`).click();
+  }
+
+  async expectHistoryVisible(): Promise<void> {
+    await expect(this.bestScore).toBeVisible();
   }
 }

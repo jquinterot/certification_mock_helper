@@ -1,9 +1,8 @@
 'use client';
 
 import { useState, useCallback, useMemo } from 'react';
-import { getTheme } from '@/lib/theme';
-
-export type ThemeMode = 'light' | 'dark';
+import { getTheme, type ThemeMode } from '@/lib/theme';
+export type { ThemeMode };
 
 const DEFAULT_THEME_MODE: ThemeMode = 'dark';
 

@@ -1,71 +1,50 @@
 import { test, expect } from '../../fixtures';
+import { CATEGORIES, EXAM_IDS } from '../../utils/constants';
+import { getExam } from '../../utils/factories';
 
 test.describe('Results Screen', () => {
-  test('should display results with all required elements', async ({ completedExamPage: page }) => {
-    await test.step('Pass/fail badge is visible', async () => {
-      await expect(page.getByTestId('results-pass-fail-badge')).toBeVisible();
-    });
-
-    await test.step('Score correct is displayed', async () => {
-      await expect(page.getByTestId('score-correct')).toBeVisible();
-    });
-
-    await test.step('Score incorrect is displayed', async () => {
-      await expect(page.getByTestId('score-incorrect')).toBeVisible();
-    });
-
-    await test.step('Score percentage is displayed', async () => {
-      await expect(page.getByTestId('score-percentage')).toBeVisible();
+  test('should display results with all required elements', async ({ completedExamPage: page, resultsScreenPage }) => {
+    await test.step('All result elements are visible', async () => {
+      await resultsScreenPage.expectResultsVisible();
     });
   });
 
-  test('should display domain breakdown section', async ({ completedExamPage: page }) => {
+  test('should display domain breakdown section', async ({ completedExamPage: page, resultsScreenPage }) => {
     await test.step('Domain breakdown section is visible', async () => {
-      await expect(page.getByTestId('domain-breakdown')).toBeVisible();
+      await expect(resultsScreenPage.domainBreakdown).toBeVisible();
     });
   });
 
-  test('should have review all button', async ({ completedExamPage: page }) => {
+  test('should have review all button', async ({ completedExamPage: page, resultsScreenPage }) => {
     await test.step('Review all button is visible', async () => {
-      await expect(page.getByTestId('review-all-button')).toBeVisible();
+      await expect(resultsScreenPage.reviewAllButton).toBeVisible();
     });
   });
 
-  test('should have retake exam button', async ({ completedExamPage: page }) => {
+  test('should have retake exam button', async ({ completedExamPage: page, resultsScreenPage }) => {
     await test.step('Retake button is visible', async () => {
-      await expect(page.getByTestId('retake-button')).toBeVisible();
+      await expect(resultsScreenPage.retakeButton).toBeVisible();
     });
   });
 
-  test('should toggle theme on results page', async ({ completedExamPage: page }) => {
-    await test.step('Theme toggle is visible', async () => {
-      await expect(page.getByTestId('theme-toggle')).toBeVisible();
-    });
-
-    await test.step('Toggle theme', async () => {
-      await page.getByTestId('theme-toggle').click();
-    });
-
-    await test.step('Theme is changed', async () => {
-      const text = await page.getByTestId('theme-toggle').textContent();
-      expect(text).toMatch(/Light|Dark/);
+  test('should toggle theme on results page', async ({ completedExamPage: page, themeSteps }) => {
+    await test.step('Theme toggle works on results page', async () => {
+      await themeSteps.verifyThemeToggle();
     });
   });
 
-  test('should navigate back to start screen from results', async ({ completedExamPage: page }) => {
+  test('should navigate back to start screen from results', async ({ completedExamPage: page, resultsScreenPage, homePage, navigationSteps, startScreenPage }) => {
     await test.step('Click back to home button', async () => {
-      await page.getByTestId('back-button').click();
-      await expect(page.getByTestId('category-card-istqb-testing')).toBeVisible();
+      await resultsScreenPage.goBack();
+      await expect(homePage.categoryCardIstqb).toBeVisible();
     });
 
     await test.step('Navigate to start screen', async () => {
-      await page.getByTestId('category-card-istqb-testing').click();
-      await expect(page.getByRole('heading', { name: 'ISTQB Testing', exact: true })).toBeVisible();
-      await page.getByTestId('exam-card-istqb-foundation').click();
+      await navigationSteps.navigateToStartScreen(CATEGORIES.ISTQB, EXAM_IDS.ISTQB_FOUNDATION);
     });
 
     await test.step('Start screen is visible', async () => {
-      await expect(page.getByTestId('start-exam-button')).toBeVisible({ timeout: 10000 });
+      await startScreenPage.expectReady();
     });
   });
 });

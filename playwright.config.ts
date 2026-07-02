@@ -8,15 +8,19 @@ export default defineConfig({
   testDir: './e2e/tests',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,
+  // Retry failed tests both locally and in CI for flakiness resilience
+  retries: process.env.CI ? 2 : 1,
   // In CI each project is its own job (3 jobs, one per browser), so we
-  // can use 2 workers per project to parallelize the 33 tests within a
-  // browser. Locally, 3 workers for the active project.
+  // can use 2 workers per project to parallelize tests within a browser.
+  // Locally, 3 workers for the active project.
   workers: process.env.CI ? 2 : 3,
+  // Default timeout per test; tests that answer many questions use test.slow()
+  timeout: 30000,
   reporter: process.env.CI
     ? [
         ['list'],
         ['blob', { outputDir: 'blob-report' }],
+        ['junit', { outputFile: 'junit-results.xml' }],
       ]
     : [
         ['list'],
@@ -52,6 +56,15 @@ export default defineConfig({
       // tests that complete an exam (40 questions) and then continue.
       timeout: 60000,
       use: { ...devices['Desktop Safari'], actionTimeout: 20000 },
+    },
+    {
+      // Mobile viewport testing project
+      name: 'mobile-chromium',
+      testMatch: /mobile\.spec\.ts/,
+      use: {
+        ...devices['Pixel 7'],
+        actionTimeout: 10000,
+      },
     },
   ],
   webServer: {

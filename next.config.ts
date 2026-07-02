@@ -37,13 +37,11 @@ const securityHeaders = [
     // no eval, no third-party origins.
     //
     // Dev-mode note: Next.js uses eval() in dev for stack-trace
-    // reconstruction. Production builds do not. The warning is a dev-only
-    // noise issue; tests + production are unaffected. Adding 'unsafe-eval'
-    // to script-src here would weaken the production defense for a dev-only
-    // problem, so we accept the dev-mode warning. See docs/THREAT_MODEL.md.
+    // reconstruction. We conditionally add 'unsafe-eval' in dev mode to
+    // silence the console warning, and omit it in production for security.
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline'",
+      `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ""}`,
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data:",
       "font-src 'self' data:",

@@ -35,14 +35,8 @@ export function useAppState() {
   const [currentSavedTestId, setCurrentSavedTestId] = useState<string | null>(null);
 
   // 6. Auto-submit when timer crosses exam duration
-  const autoSubmit = useCallback(() => {
-    timer.pause();
-    exam.submit();
-    if (currentSavedTestId) {
-      savedTests.deleteSavedTest(currentSavedTestId);
-      setCurrentSavedTestId(null);
-    }
-    const savedTest: SavedTest = {
+  const buildSavedTest = useCallback((status: 'submitted' | 'in-progress'): SavedTest => {
+    return {
       id: generateLocalId(),
       examId: selection.selectedExamId,
       timestamp: Date.now(),
@@ -56,11 +50,22 @@ export function useAppState() {
       questionCount: exam.activeQuestions.length,
       answeredCount: exam.answeredCount,
       questionSeed: selection.questionSeed,
-      status: 'submitted',
+      status,
     };
+  }, [selection.selectedExamId, selection.questionSeed, exam.config, exam.currentQuestion, exam.answers, exam.flaggedQuestions, exam.activeQuestions.length, exam.answeredCount, timer.timer]);
+
+  const autoSubmit = useCallback(() => {
+    timer.pause();
+    exam.submit();
+    dialogs.closeSubmit();
+    if (currentSavedTestId) {
+      savedTests.deleteSavedTest(currentSavedTestId);
+      setCurrentSavedTestId(null);
+    }
+    const savedTest = buildSavedTest('submitted');
     savedTests.addSavedTest(savedTest);
     setPhase('results');
-  }, [exam, timer, currentSavedTestId, savedTests, selection.selectedExamId, selection.questionSeed]);
+  }, [exam, timer, dialogs, currentSavedTestId, savedTests, buildSavedTest]);
 
   useTimerAutoSubmit({
     enabled: phase === 'exam' && !exam.showResults,
@@ -154,28 +159,13 @@ export function useAppState() {
   }, [dialogs]);
 
   const saveAndExit = useCallback(() => {
-    const savedTest: SavedTest = {
-      id: generateLocalId(),
-      examId: selection.selectedExamId,
-      timestamp: Date.now(),
-      mode: exam.config.mode,
-      selectedDomain: exam.config.selectedDomain,
-      testSet: exam.config.testSet,
-      currentQuestion: exam.currentQuestion,
-      answers: exam.answers,
-      flaggedQuestions: Array.from(exam.flaggedQuestions),
-      timer: timer.timer,
-      questionCount: exam.activeQuestions.length,
-      answeredCount: exam.answeredCount,
-      questionSeed: selection.questionSeed,
-      status: 'in-progress',
-    };
+    const savedTest = buildSavedTest('in-progress');
     savedTests.addSavedTest(savedTest);
     timer.pause();
     exam.reset();
     dialogs.closeExit();
     setPhase('exam-start');
-  }, [selection, exam, timer, savedTests, dialogs]);
+  }, [buildSavedTest, savedTests, timer, exam, dialogs]);
 
   const exit = useCallback(() => {
     if (exam.showResults) {
@@ -206,8 +196,10 @@ export function useAppState() {
   const reset = useCallback(() => {
     timer.reset();
     exam.reset();
+    dialogs.closeSubmit();
     selection.resetSelections();
-  }, [timer, exam, selection]);
+    setPhase('exam-start');
+  }, [timer, exam, dialogs, selection]);
 
   const viewHistory = useCallback(() => {
     setPhase('history');

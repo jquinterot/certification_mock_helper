@@ -1,9 +1,7 @@
-import type { Locator, Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class StartScreenPage {
-  readonly page: Page;
-  readonly backButton: Locator;
-  readonly themeToggle: Locator;
+export class StartScreenPage extends BasePage {
   readonly viewHistoryButton: Locator;
   readonly modeCardFull: Locator;
   readonly modeCardSection: Locator;
@@ -18,9 +16,7 @@ export class StartScreenPage {
   readonly savedTestItems: Locator;
 
   constructor(page: Page) {
-    this.page = page;
-    this.backButton = page.getByTestId('back-button');
-    this.themeToggle = page.getByTestId('theme-toggle');
+    super(page);
     this.viewHistoryButton = page.getByTestId('view-history-button');
     this.modeCardFull = page.getByTestId('mode-card-full-exam');
     this.modeCardSection = page.getByTestId('mode-card-section-mode');
@@ -65,5 +61,11 @@ export class StartScreenPage {
 
   async viewHistory() {
     await this.viewHistoryButton.click();
+  }
+
+  async expectReady(): Promise<void> {
+    await expect(this.startExamButton).toBeVisible();
+    await expect(this.modeCardFull).toBeVisible();
+    await expect(this.modeCardSection).toBeVisible();
   }
 }

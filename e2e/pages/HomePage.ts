@@ -1,17 +1,7 @@
-import type { Locator, Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export const getHomePageLocators = (page: Page) => ({
-  themeToggle: page.getByTestId('theme-toggle'),
-  categoryCardAws: page.getByTestId('category-card-aws-cloud'),
-  categoryCardIstqb: page.getByTestId('category-card-istqb-testing'),
-  statCertifications: page.getByTestId('stat-certifications'),
-  statTestSets: page.getByTestId('stat-test-sets'),
-  statTotalQuestions: page.getByTestId('stat-total-questions'),
-});
-
-export class HomePage {
-  readonly page: Page;
-  readonly themeToggle: Locator;
+export class HomePage extends BasePage {
   readonly categoryCardAws: Locator;
   readonly categoryCardIstqb: Locator;
   readonly statCertifications: Locator;
@@ -19,22 +9,12 @@ export class HomePage {
   readonly statTotalQuestions: Locator;
 
   constructor(page: Page) {
-    this.page = page;
-    const locators = getHomePageLocators(page);
-    this.themeToggle = locators.themeToggle;
-    this.categoryCardAws = locators.categoryCardAws;
-    this.categoryCardIstqb = locators.categoryCardIstqb;
-    this.statCertifications = locators.statCertifications;
-    this.statTestSets = locators.statTestSets;
-    this.statTotalQuestions = locators.statTotalQuestions;
-  }
-
-  async goto() {
-    await this.page.goto('/');
-  }
-
-  async toggleTheme() {
-    await this.themeToggle.click();
+    super(page);
+    this.categoryCardAws = page.getByTestId('category-card-aws-cloud');
+    this.categoryCardIstqb = page.getByTestId('category-card-istqb-testing');
+    this.statCertifications = page.getByTestId('stat-certifications');
+    this.statTestSets = page.getByTestId('stat-test-sets');
+    this.statTotalQuestions = page.getByTestId('stat-total-questions');
   }
 
   async selectCategory(category: 'aws' | 'istqb') {
@@ -45,8 +25,21 @@ export class HomePage {
     }
   }
 
-  async getThemeMode(): Promise<'dark' | 'light'> {
-    const text = await this.themeToggle.textContent();
-    return text?.includes('Light Mode') ? 'dark' : 'light';
+  async getStats(): Promise<{ certifications: number; testSets: number; totalQuestions: number }> {
+    const certs = await this.statCertifications.textContent();
+    const testSets = await this.statTestSets.textContent();
+    const questions = await this.statTotalQuestions.textContent();
+    return {
+      certifications: parseInt(certs ?? '0', 10),
+      testSets: parseInt(testSets ?? '0', 10),
+      totalQuestions: parseInt(questions ?? '0', 10),
+    };
+  }
+
+  async expectStatsPositive(): Promise<void> {
+    const stats = await this.getStats();
+    expect(stats.certifications).toBeGreaterThan(0);
+    expect(stats.testSets).toBeGreaterThan(0);
+    expect(stats.totalQuestions).toBeGreaterThan(0);
   }
 }

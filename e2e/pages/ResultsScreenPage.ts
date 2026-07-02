@@ -1,8 +1,7 @@
-import type { Locator, Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class ResultsScreenPage {
-  readonly page: Page;
-  readonly themeToggle: Locator;
+export class ResultsScreenPage extends BasePage {
   readonly passFailBadge: Locator;
   readonly scoreCorrect: Locator;
   readonly scoreIncorrect: Locator;
@@ -13,8 +12,7 @@ export class ResultsScreenPage {
   readonly retakeButton: Locator;
 
   constructor(page: Page) {
-    this.page = page;
-    this.themeToggle = page.getByTestId('theme-toggle');
+    super(page);
     this.passFailBadge = page.getByTestId('results-pass-fail-badge');
     this.scoreCorrect = page.getByTestId('score-correct');
     this.scoreIncorrect = page.getByTestId('score-incorrect');
@@ -46,5 +44,14 @@ export class ResultsScreenPage {
 
   async retake() {
     await this.retakeButton.click();
+  }
+
+  // goBack() is inherited from BasePage
+
+  async expectResultsVisible(): Promise<void> {
+    await expect(this.passFailBadge).toBeVisible();
+    await expect(this.scoreCorrect).toBeVisible();
+    await expect(this.scoreIncorrect).toBeVisible();
+    await expect(this.scorePercentage).toBeVisible();
   }
 }

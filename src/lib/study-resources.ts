@@ -1,4 +1,4 @@
-interface StudyResource {
+export interface StudyResource {
   label: string;
   url: string;
 }

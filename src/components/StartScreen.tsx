@@ -49,7 +49,7 @@ export function StartScreen() {
   const currentQuestionCount = examMode === 'full' ? totalQuestions : sectionQuestionCount;
   const estimatedTime =
     examMode === 'full'
-      ? selectedExamConfig!.durationMinutes
+      ? selectedExamConfig?.durationMinutes ?? 60
       : selectedDomain
         ? sectionQuestionCount <= 10
           ? 15
@@ -75,15 +75,15 @@ export function StartScreen() {
 
         {/* Theme Toggle */}
         <div className="flex justify-end mb-4">
-          <ThemeToggle theme={theme} size="sm" />
+          <ThemeToggle size="sm" />
         </div>
 
         <div className="text-center mb-8">
           <div className={`inline-flex items-center justify-center w-20 h-20 ${theme.primaryBg} rounded-2xl mb-6 shadow-lg`}>
             <BookOpen className={`w-10 h-10 ${theme.bgText}`} />
           </div>
-          <h1 className="text-3xl font-bold mb-2">{selectedExamConfig!.name}</h1>
-          <p className={`${theme.bgTextSecondary} text-lg`}>{selectedExamConfig!.shortName}</p>
+          <h1 className="text-3xl font-bold mb-2">{selectedExamConfig?.name ?? 'Exam'}</h1>
+          <p className={`${theme.bgTextSecondary} text-lg`}>{selectedExamConfig?.shortName ?? ''}</p>
         </div>
 
         {examHistory && examHistory.totalAttempts > 0 && (
@@ -170,7 +170,7 @@ export function StartScreen() {
         <ExamInfo
           currentQuestionCount={currentQuestionCount}
           estimatedTime={estimatedTime}
-          passingScore={selectedExamConfig!.passingScore}
+          passingScore={selectedExamConfig?.passingScore ?? 72}
           theme={theme}
         />
 

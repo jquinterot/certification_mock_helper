@@ -1,13 +1,13 @@
-import type { Locator, Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class SubmitDialogPage {
-  readonly page: Page;
+export class SubmitDialogPage extends BasePage {
   readonly dialog: Locator;
   readonly confirmButton: Locator;
   readonly cancelButton: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
     this.dialog = page.getByTestId('submit-dialog');
     this.confirmButton = page.getByTestId('submit-dialog-confirm');
     this.cancelButton = page.getByTestId('submit-dialog-cancel');
@@ -23,5 +23,9 @@ export class SubmitDialogPage {
 
   async cancel() {
     await this.cancelButton.click();
+  }
+
+  async expectVisible(): Promise<void> {
+    await expect(this.dialog).toBeVisible();
   }
 }

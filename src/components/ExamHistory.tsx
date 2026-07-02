@@ -40,7 +40,7 @@ export function ExamHistory() {
             Back to Home
           </button>
           <h1 className="text-xl font-bold">{examName} - History</h1>
-          <ThemeToggle theme={theme} size="sm" />
+          <ThemeToggle size="sm" />
         </div>
 
         {attempts.length === 0 ? (

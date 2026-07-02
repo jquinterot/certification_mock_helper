@@ -33,7 +33,7 @@ export function CategoryMenu() {
 
         {/* Theme Toggle */}
         <div className="flex justify-center mb-8">
-          <ThemeToggle theme={theme} size="md" label="long" />
+          <ThemeToggle size="md" label="long" />
         </div>
 
         {/* Exam Cards */}

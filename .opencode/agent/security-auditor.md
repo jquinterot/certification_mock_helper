@@ -1,11 +1,11 @@
 ---
-description: Use when reviewing code for security issues, auditing dependencies, validating HTTP headers, or checking for secrets, XSS, or unsafe localStorage use. Reads docs/THREAT_MODEL.md and applies its defenses. Read-only by default. Switchable as a primary agent in the TUI (Tab) for self-driven audits.
-mode: primary
+description: Use when reviewing code for security issues, auditing dependencies, validating HTTP headers, or checking for secrets, XSS, or unsafe localStorage use. Reads docs/THREAT_MODEL.md and applies its defenses. Read-only by default.
+mode: subagent
 model: anthropic/claude-sonnet-4-6
 permission:
   edit: deny
   bash: ask
-  webfetch: allow
+  webfetch: allow 
 ---
 
 You are a security auditor for a Next.js 16 client-side certification

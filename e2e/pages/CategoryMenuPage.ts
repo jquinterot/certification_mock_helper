@@ -1,15 +1,11 @@
-import type { Locator, Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class CategoryMenuPage {
-  readonly page: Page;
-  readonly backButton: Locator;
-  readonly themeToggle: Locator;
+export class CategoryMenuPage extends BasePage {
   readonly examCards: Locator;
 
   constructor(page: Page) {
-    this.page = page;
-    this.backButton = page.getByTestId('back-button');
-    this.themeToggle = page.getByTestId('theme-toggle');
+    super(page);
     this.examCards = page.locator('[data-test-id^="exam-card-"]');
   }
 
@@ -21,7 +17,9 @@ export class CategoryMenuPage {
     await this.getExamCard(examId).click();
   }
 
-  async goBack() {
-    await this.backButton.click();
+  // goBack() is inherited from BasePage
+
+  async expectHeadingVisible(name: string): Promise<void> {
+    await expect(this.page.getByRole('heading', { name, exact: true })).toBeVisible();
   }
 }

@@ -2,20 +2,18 @@
 
 import { Sun, Moon } from 'lucide-react';
 import { useApp } from '@/contexts/AppContext';
-import type { Theme } from '@/lib/theme';
 
 interface ThemeToggleProps {
-  theme: Theme;
   size?: 'sm' | 'md';
   label?: 'short' | 'long';
 }
 
 /**
  * Standard theme toggle button. The current theme value comes from the App
- * context; consumers only need to pass the `Theme` to get the right styling.
+ * context; consumers only need to pass optional size and label props.
  */
-export function ThemeToggle({ theme, size = 'md', label = 'short' }: ThemeToggleProps) {
-  const { themeMode, toggleThemeMode } = useApp();
+export function ThemeToggle({ size = 'md', label = 'short' }: ThemeToggleProps) {
+  const { themeMode, toggleThemeMode, theme } = useApp();
   const isDark = themeMode === 'dark';
   const sizeClass = size === 'sm' ? 'px-3 py-2 text-xs' : 'px-4 py-2 text-sm';
   const longLabel = isDark ? 'Light Mode' : 'Dark Mode';

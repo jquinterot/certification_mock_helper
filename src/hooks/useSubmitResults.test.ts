@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { renderHook } from '@testing-library/react';
 import { useSubmitResults } from './useSubmitResults';
-import { makeShuffledQuestion } from '@/test/utils/factories';
+import { makeShuffledQuestion } from '../../test/utils/factories';
 import type { ShuffledQuestion } from '@/types';
 
 const STORAGE_KEY = 'exam-attempts-test-exam';

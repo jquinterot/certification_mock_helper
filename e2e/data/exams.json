@@ -1,0 +1,87 @@
+{
+  "exams": [
+    {
+      "id": "aws-ml",
+      "name": "AWS ML Engineer Associate",
+      "shortName": "Practice Exam (MLA-C01)",
+      "category": "AWS Cloud",
+      "description": "AWS Certified Machine Learning Engineer - Associate (MLA-C01)",
+      "questionCount": 65,
+      "durationMinutes": 130,
+      "passingScore": 72,
+      "testSetCount": 4,
+      "domains": [
+        "Domain 1: Data Preparation for ML",
+        "Domain 2: ML Model Development",
+        "Domain 3: Deployment and Orchestration",
+        "Domain 4: Monitoring, Maintenance, and Security"
+      ]
+    },
+    {
+      "id": "aws-saa",
+      "name": "AWS Solutions Architect Associate",
+      "shortName": "Practice Exam (SAA-C03)",
+      "category": "AWS Cloud",
+      "description": "AWS Certified Solutions Architect - Associate (SAA-C03)",
+      "questionCount": 65,
+      "durationMinutes": 130,
+      "passingScore": 72,
+      "testSetCount": 2,
+      "domains": [
+        "Domain 1: Design Secure Architectures",
+        "Domain 2: Design Resilient Architectures",
+        "Domain 3: Design High-Performing Architectures",
+        "Domain 4: Design Cost-Optimized Architectures"
+      ]
+    },
+    {
+      "id": "istqb-foundation",
+      "name": "ISTQB Foundation Level",
+      "shortName": "Practice Exam (CTFL v4.0.1)",
+      "category": "ISTQB Testing",
+      "description": "ISTQB Certified Tester Foundation Level (CTFL v4.0)",
+      "questionCount": 40,
+      "durationMinutes": 60,
+      "passingScore": 65,
+      "testSetCount": 3,
+      "domains": [
+        "Chapter 1: Fundamentals of Testing",
+        "Chapter 2: Testing Throughout the SDLC",
+        "Chapter 3: Static Testing",
+        "Chapter 4: Test Techniques",
+        "Chapter 5: Test Management",
+        "Chapter 6: Test Tools and Automation"
+      ]
+    },
+    {
+      "id": "istqb-genai",
+      "name": "ISTQB Testing with Generative AI",
+      "shortName": "Practice Exam (CT-GenAI v1.0)",
+      "category": "ISTQB Testing",
+      "description": "ISTQB Certified Tester - Testing with Generative AI (CT-GenAI v1.0)",
+      "questionCount": 40,
+      "durationMinutes": 60,
+      "passingScore": 65,
+      "testSetCount": 3,
+      "domains": [
+        "Chapter 1: Introduction to GenAI for Testing",
+        "Chapter 2: Prompt Engineering for Testing",
+        "Chapter 3: Managing Risks of GenAI in Testing",
+        "Chapter 4: LLM-Powered Test Infrastructure",
+        "Chapter 5: Deploying and Integrating GenAI"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "name": "AWS Cloud",
+      "testIdCard": "category-card-aws-cloud",
+      "examIds": ["aws-ml", "aws-saa"]
+    },
+    {
+      "name": "ISTQB Testing",
+      "testIdCard": "category-card-istqb-testing",
+      "examIds": ["istqb-foundation", "istqb-genai"]
+    }
+  ]
+}

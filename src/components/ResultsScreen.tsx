@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Trophy, Eye, Bookmark, RotateCcw, Sun, Moon } from 'lucide-react';
 import type { ExamAttempt, DomainScore } from '@/types';
 import { formatTime } from '@/lib/utils';
+import { getPassingScore, PASSING_SCORE, type ExamPassingMode } from '@/lib/constants';
 import { saveAttempt, updateQuestionAnalytics } from '@/lib/study-history';
 import { useApp } from '@/contexts/AppContext';
 
@@ -15,6 +16,7 @@ export function ResultsScreen() {
     themeMode,
     toggleThemeMode,
     selectedExamId,
+    selectedExamConfig,
     questions,
     handleReview,
     handleReviewFlagged,
@@ -23,7 +25,10 @@ export function ResultsScreen() {
   } = useApp();
 
   const { score, domainScores, config, flaggedCount, answers } = exam;
-  const passed = score.percentage >= 72;
+  const passed = score.percentage >= getPassingScore(
+    selectedExamConfig?.passingScore ?? PASSING_SCORE,
+    config.mode as ExamPassingMode
+  );
   const [submittedAt] = useState(() => Date.now());
   const hasSavedRef = useRef(false);
 

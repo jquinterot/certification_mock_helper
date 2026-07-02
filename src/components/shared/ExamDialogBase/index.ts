@@ -1,0 +1,1 @@
+export { ExamDialogBase } from './ExamDialogBase';

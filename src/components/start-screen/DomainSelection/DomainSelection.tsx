@@ -1,8 +1,8 @@
 'use client';
 
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, FileText } from 'lucide-react';
 import type { Theme } from '@/lib/theme';
-import { TestSetCard } from '../TestSetCard';
+import { SelectableCard } from '@/components/shared/SelectableCard';
 
 interface SectionDomainStats {
   domain: string;
@@ -59,26 +59,32 @@ export function DomainSelection({
         <h3 className={`font-semibold mb-2 ${theme.primaryLightText}`}>{selectedDomain}</h3>
         <p className={`${theme.bgTextSecondary} text-sm mb-4`}>Select Test Set</p>
         <div className={`grid gap-4 ${hasSet3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
-          <TestSetCard
+          <SelectableCard
             active={testSet === 1}
             onClick={() => onSetTestSet(1)}
-            number={1}
+            icon={<FileText className={`w-8 h-8 ${theme.primaryLightText}`} />}
+            label="Test Set 1"
             count={selectedSectionStats?.set1Count || 0}
+            testId="testset-card-1"
             theme={theme}
           />
-          <TestSetCard
+          <SelectableCard
             active={testSet === 2}
             onClick={() => onSetTestSet(2)}
-            number={2}
+            icon={<FileText className={`w-8 h-8 ${theme.primaryLightText}`} />}
+            label="Test Set 2"
             count={selectedSectionStats?.set2Count || 0}
+            testId="testset-card-2"
             theme={theme}
           />
           {hasSet3 && (
-            <TestSetCard
+            <SelectableCard
               active={testSet === 3}
               onClick={() => onSetTestSet(3)}
-              number={3}
+              icon={<FileText className={`w-8 h-8 ${theme.primaryLightText}`} />}
+              label="Test Set 3"
               count={selectedSectionStats?.set3Count || 0}
+              testId="testset-card-3"
               theme={theme}
             />
           )}

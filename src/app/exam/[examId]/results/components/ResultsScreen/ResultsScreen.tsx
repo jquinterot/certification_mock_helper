@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Trophy, Eye, Bookmark, RotateCcw, Sun, Moon } from 'lucide-react';
+import { Trophy, Eye, Bookmark, RotateCcw } from 'lucide-react';
 import type { ExamAttempt, DomainScore } from '@/types';
 import { formatTime } from '@/lib/utils';
 import { getPassingScore, PASSING_SCORE, type ExamPassingMode } from '@/lib/constants';
 import { saveAttempt, updateQuestionAnalytics } from '@/lib/study-history';
+import { ThemeToggle } from '@/components/layout/ThemeToggle';
+import { StatCard } from '@/components/shared/StatCard';
 import { useApp } from '@/contexts/AppContext';
 
 export function ResultsScreen() {
@@ -13,8 +15,6 @@ export function ResultsScreen() {
     exam,
     timer,
     theme,
-    themeMode,
-    toggleThemeMode,
     selectedExamId,
     selectedExamConfig,
     questions,
@@ -99,16 +99,8 @@ export function ResultsScreen() {
           </button>
         )}
 
-        {/* Theme Toggle */}
         <div className="flex justify-end mb-4">
-          <button
-            onClick={toggleThemeMode}
-            className={`flex items-center gap-2 px-3 py-2 rounded-lg ${theme.bgCard} ${theme.borderColor} border transition-all hover:scale-105`}
-            data-test-id="theme-toggle"
-          >
-            {themeMode === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            <span className="text-xs font-medium">{themeMode === 'dark' ? 'Light' : 'Dark'}</span>
-          </button>
+          <ThemeToggle size="sm" />
         </div>
 
         <div className={`${theme.bgCard} backdrop-blur-lg rounded-2xl p-8 ${theme.borderColor} border shadow-2xl mb-6`}>
@@ -133,21 +125,22 @@ export function ResultsScreen() {
           </div>
 
           {/* Score Summary */}
-          <div className={`grid grid-cols-3 gap-4 mb-8`}>
-            <div className={`${theme.bgCard} rounded-xl p-4 text-center`} data-test-id="score-correct">
-              <p className={`text-3xl font-bold ${theme.primaryLightText}`}>{score.correct}</p>
-              <p className={`text-sm ${theme.bgTextSecondary}`}>Correct</p>
-            </div>
-            <div className={`${theme.bgCard} rounded-xl p-4 text-center`} data-test-id="score-incorrect">
-              <p className={`text-3xl font-bold text-red-500 dark:text-red-400`}>{score.total - score.correct}</p>
-              <p className={`text-sm ${theme.bgTextSecondary}`}>Incorrect</p>
-            </div>
-            <div className={`${theme.bgCard} rounded-xl p-4 text-center`} data-test-id="score-percentage">
-              <p className={`text-3xl font-bold ${passed ? 'text-green-500 dark:text-green-400' : 'text-red-500 dark:text-red-400'}`}>
-                {score.percentage}%
-              </p>
-              <p className={`text-sm ${theme.bgTextSecondary}`}>Score</p>
-            </div>
+          <div className="grid grid-cols-3 gap-4 mb-8">
+            <StatCard value={score.correct} label="Correct" theme={theme} testId="score-correct" />
+            <StatCard
+              value={score.total - score.correct}
+              label="Incorrect"
+              theme={theme}
+              valueClassName="text-red-500 dark:text-red-400"
+              testId="score-incorrect"
+            />
+            <StatCard
+              value={`${score.percentage}%`}
+              label="Score"
+              theme={theme}
+              valueClassName={passed ? 'text-green-500 dark:text-green-400' : 'text-red-500 dark:text-red-400'}
+              testId="score-percentage"
+            />
           </div>
 
           {/* Domain Breakdown */}

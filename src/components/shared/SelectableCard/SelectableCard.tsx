@@ -2,24 +2,26 @@
 
 import type { Theme } from '@/lib/theme';
 
-interface ModeCardProps {
+interface SelectableCardProps {
   active: boolean;
   onClick: () => void;
   icon: React.ReactNode;
   label: string;
   count: number;
+  testId: string;
   theme: Theme;
 }
 
-export function ModeCard({ active, onClick, icon, label, count, theme }: ModeCardProps) {
-  const modeKey = label.toLowerCase().replace(/\s+/g, '-');
+export function SelectableCard({ active, onClick, icon, label, count, testId, theme }: SelectableCardProps) {
   return (
     <button
       onClick={onClick}
       className={`p-4 rounded-xl border transition-all flex flex-col items-center gap-2 ${
-        active ? `${theme.selectedAnswerBg} ${theme.selectedAnswerBorder} text-white` : `${theme.bgCard} ${theme.borderColor} text-slate-700 dark:text-slate-300 hover:${theme.bgCardHover}`
+        active
+          ? `${theme.selectedAnswerBg} ${theme.selectedAnswerBorder} text-white`
+          : `${theme.bgCard} ${theme.borderColor} text-slate-700 dark:text-slate-300 hover:${theme.bgCardHover}`
       }`}
-      data-test-id={`mode-card-${modeKey}`}
+      data-test-id={testId}
     >
       {icon}
       <span className="font-semibold">{label}</span>

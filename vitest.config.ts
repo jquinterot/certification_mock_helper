@@ -13,7 +13,6 @@ export default defineConfig({
       'node_modules/**',
       '.next/**',
       'e2e/**',
-      'src/app/**',
       'src/lib/exams/**',
       'playwright-report/**',
       'test-results/**',

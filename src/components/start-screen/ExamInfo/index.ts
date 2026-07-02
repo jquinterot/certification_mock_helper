@@ -1,0 +1,1 @@
+export { ExamInfo } from './ExamInfo';

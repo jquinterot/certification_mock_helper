@@ -1,14 +1,12 @@
 'use client';
 
 import { useApp } from '@/contexts/AppContext';
-import { AppProvider } from '@/contexts/AppContext';
-import { HomePage } from '@/components/HomePage';
-import { CategoryMenu } from '@/components/CategoryMenu';
-import { StartScreen } from '@/components/StartScreen';
-import { ResultsScreen } from '@/components/ResultsScreen';
-import { ExamSession } from '@/components/screens/ExamSession';
-import { ExamHistory } from '@/components/ExamHistory';
-import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { HomePage } from '@/app/_components/HomePage';
+import { CategoryMenu } from '@/app/categories/components/CategoryMenu';
+import { StartScreen } from '@/app/exam/[examId]/components/StartScreen';
+import { ResultsScreen } from '@/app/exam/[examId]/results/components/ResultsScreen';
+import { ExamSession } from '@/components/exam/ExamSession';
+import { ExamHistory } from '@/app/saved/components/ExamHistory';
 
 function AppContent() {
   const state = useApp();
@@ -36,12 +34,6 @@ function AppContent() {
   return <ExamSession />;
 }
 
-export default function AppPage() {
-  return (
-    <ErrorBoundary>
-      <AppProvider>
-        <AppContent />
-      </AppProvider>
-    </ErrorBoundary>
-  );
+export default function Home() {
+  return <AppContent />;
 }

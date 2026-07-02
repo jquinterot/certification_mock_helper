@@ -1,0 +1,1 @@
+export { MobileQuestionStrip } from './MobileQuestionStrip';
